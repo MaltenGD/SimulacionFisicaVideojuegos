@@ -1,14 +1,15 @@
 #include "BuoyancyForceGenerator.h"
 #include "Particle.h"
 
-BuoyancyForceGenerator::BuoyancyForceGenerator(float h, float V, float d, float water_height, Particle* liquid_particle, Particle* particle)
+BuoyancyForceGenerator::BuoyancyForceGenerator(float h, float V, float d, float water_height, Particle* liquid_particle, Particle* particle, float cushioning)
 	: _height(h),
-	_volume(V),
-	_liquid_density(d),
-	_gravity(9.8f),
-	_water_height(water_height),
-	_liquid_particle(liquid_particle),
-	_particle(particle)
+	  _volume(V),
+	  _liquid_density(d),
+	  _gravity(9.8f),
+	  _water_height(water_height),
+	  _liquid_particle(liquid_particle),
+	  _particle(particle),
+	  _cushioning(cushioning)
 {
 }
 
