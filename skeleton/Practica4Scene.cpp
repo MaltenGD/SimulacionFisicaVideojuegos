@@ -95,7 +95,8 @@ void Practica4Scene::initEffects()
 		1000.0f,
 		5.0f,
 		nullptr,
-		m_boatParticle
+		m_boatParticle,
+		0.7f
 	);
 	m_buoyancy = static_cast<BuoyancyForceGenerator*>(m_sistema.addForceGenerator(std::move(buoyancy)));
 }

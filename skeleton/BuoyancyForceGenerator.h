@@ -8,7 +8,7 @@ class Particle;
 class BuoyancyForceGenerator : public ForceGenerator
 {
 public:
-	BuoyancyForceGenerator(float h, float V, float d, float water_height = 5.0f, Particle* liquid_particle = nullptr, Particle* particle = nullptr);
+	BuoyancyForceGenerator(float h, float V, float d, float water_height = 5.0f, Particle* liquid_particle = nullptr, Particle* particle = nullptr, float cushioning = 1);
 	virtual ~BuoyancyForceGenerator() override = default;
 
 	virtual void updateForce(Particle* particle) override;
@@ -33,4 +33,5 @@ protected:
 	Particle* _liquid_particle;
 	Particle* _particle;
 	bool _enabled = true;
+	float _cushioning = 1; // No hay amortiguación 
 };
