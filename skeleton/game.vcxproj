@@ -291,6 +291,14 @@
     <ClCompile Include="WindForceGenerator.cpp" />
     <ClCompile Include="WhirlwindForceGenerator.cpp" />
     <ClCompile Include="ExplosionForceGenerator.cpp" />
+    <ClCompile Include="Practica5\EjerciciosCuaterniones.cpp" />
+    <ClCompile Include="Practica5\EscenaJoints.cpp" />
+    <ClCompile Include="Practica5\EscenaSolidosRigidos.cpp" />
+    <ClCompile Include="Practica5\GravedadSR.cpp" />
+    <ClCompile Include="Practica5\SistemaSolidoRigido.cpp" />
+    <ClCompile Include="Practica5\SolidoRigido.cpp" />
+    <ClCompile Include="Practica5\TorbellinoSR.cpp" />
+    <ClCompile Include="Practica5\VientoSR.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="callbacks.hpp" />
@@ -324,6 +332,16 @@
     <ClInclude Include="WindForceGenerator.h" />
     <ClInclude Include="WhirlwindForceGenerator.h" />
     <ClInclude Include="ExplosionForceGenerator.h" />
+    <ClInclude Include="Practica5\EjerciciosCuaterniones.h" />
+    <ClInclude Include="Practica5\EscenaJoints.h" />
+    <ClInclude Include="Practica5\EscenaSolidosRigidos.h" />
+    <ClInclude Include="Practica5\GeneradorFuerzaSR.h" />
+    <ClInclude Include="Practica5\GravedadSR.h" />
+    <ClInclude Include="Practica5\RegistroFuerzasSR.hpp" />
+    <ClInclude Include="Practica5\SistemaSolidoRigido.h" />
+    <ClInclude Include="Practica5\SolidoRigido.h" />
+    <ClInclude Include="Practica5\TorbellinoSR.h" />
+    <ClInclude Include="Practica5\VientoSR.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

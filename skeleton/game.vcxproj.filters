@@ -36,6 +36,30 @@
     <ClCompile Include="WhirlwindForceGenerator.cpp" />
     <ClCompile Include="ExplosionForceGenerator.cpp" />
     <ClCompile Include="Practica0Scene.cpp" />
+    <ClCompile Include="Practica5\EjerciciosCuaterniones.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\EscenaJoints.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\EscenaSolidosRigidos.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\GravedadSR.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\SistemaSolidoRigido.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\SolidoRigido.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\TorbellinoSR.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\VientoSR.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -73,10 +97,43 @@
     <ClInclude Include="WhirlwindForceGenerator.h" />
     <ClInclude Include="ExplosionForceGenerator.h" />
     <ClInclude Include="Practica0Scene.h" />
+    <ClInclude Include="Practica5\EjerciciosCuaterniones.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\EscenaJoints.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\EscenaSolidosRigidos.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\GeneradorFuerzaSR.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\GravedadSR.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\RegistroFuerzasSR.hpp">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\SistemaSolidoRigido.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\SolidoRigido.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\TorbellinoSR.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\VientoSR.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">
       <UniqueIdentifier>{d04b4f9f-5a69-465e-8070-25c6d0bcd3c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Practica5">
+      <UniqueIdentifier>{a1b2c3d4-e5f6-7890-abcd-ef1234567890}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

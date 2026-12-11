@@ -20,7 +20,15 @@
 
 #include <iostream>
 #include "SceneManager.h"
-#include "Practica4Scene.h"
+#include "Practica0Axes.h"
+#include "Practica5/EscenaSolidosRigidos.h"
+#include "Practica5/EjerciciosCuaterniones.h"
+#include "Practica5/EscenaJoints.h"
+
+Practica0Axes* gAxes = nullptr;
+EscenaSolidosRigidos gEscenaP5;
+EjerciciosCuaterniones gEjerciciosP5;
+EscenaJoints gJointsP5;
 
 #include <foundation/PxSimpleTypes.h>
 #include <PxPhysicsVersion.h> // <- Macros for PhysX version checking
@@ -95,10 +103,19 @@ void initPhysics(bool interactive)
 	sceneDesc.filterShader = contactReportFilterShader;
 	sceneDesc.simulationEventCallback = &gContactReportCallback;
 	gScene = gPhysics->createScene(sceneDesc);
-	SceneManager::instance().registerScene<Practica4Scene>("Practica4");
 
-	SceneManager::instance().changeScene("Practica4");
-	
+	gEscenaP5.init(gPhysics, gScene);
+	gEjerciciosP5.init(gPhysics, gScene);
+	gJointsP5.init(gPhysics, gScene);
+
+	gAxes = new Practica0Axes();
+
+	std::cout << "Practica 5 - Solidos Rigidos" << std::endl;
+	std::cout << "Y: solidos rigidos (1: gravedad, 2: caja, 3: suelo, 4: generador, 7/9: inercia, 8: par, V: viento, T: torbellino)" << std::endl;
+	std::cout << "C: ejercicios cuaterniones (1-9: probar ejercicios)" << std::endl;
+	std::cout << "U: escena joints" << std::endl;
+	std::cout << "X: alternar ejes (blanco=origen, rojo=X, verde=Y, azul=Z)" << std::endl;
+	std::cout << "R: resetear camara (WASD y raton para mover)" << std::endl;
 }
 
 
@@ -117,6 +134,8 @@ void stepPhysics(bool interactive, double t)
 	// This loop allows for multiple physics steps if the accumulated time exceeds the fixed timestep
 	while (gPhysicsTimeAccumulator >= gFixedTimestep)
 	{
+		gEscenaP5.update(static_cast<float>(gFixedTimestep));
+		gJointsP5.update(static_cast<float>(gFixedTimestep));
 		gScene->simulate(static_cast<PxReal>(gFixedTimestep));
 		gScene->fetchResults(true);
 
@@ -131,6 +150,15 @@ void cleanupPhysics(bool interactive)
 {
 	PX_UNUSED(interactive);
 	 
+	if (gAxes) {
+		delete gAxes;
+		gAxes = nullptr;
+	}
+
+	gEscenaP5.cleanup();
+	gEjerciciosP5.cleanup();
+	gJointsP5.cleanup();
+
 	// Clean scene and dispatcher first to avoid memory leaks
 	if (gScene) {
 		gScene->release();
@@ -174,7 +202,29 @@ void cleanupPhysics(bool interactive)
 // Function called when a key is pressed
 void keyPress(unsigned char key, Camera* camera)
 {
-	PX_UNUSED(camera);
+	if (toupper(key) == 'R' && camera)
+	{
+		camera->setEye(PxVec3(35.0f, 25.0f, 40.0f));
+		camera->setDir(PxVec3(-35.0f, -15.0f, -40.0f));
+		std::cout << "Camara reenfocada al centro" << std::endl;
+	}
+
+	if (toupper(key) == 'X')
+	{
+		if (gAxes) {
+			delete gAxes;
+			gAxes = nullptr;
+			std::cout << "Ejes de coordenadas ocultados" << std::endl;
+		}
+		else {
+			gAxes = new Practica0Axes();
+			std::cout << "Ejes de coordenadas mostrados (Blanco=Origen, Rojo=+X, Verde=+Y, Azul=+Z)" << std::endl;
+		}
+	}
+
+	gEscenaP5.keyPress(key);
+	gEjerciciosP5.keyPress(key);
+	gJointsP5.keyPress(key);
 
 	SceneManager::instance().keyPress(key, camera);
 }
